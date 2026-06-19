@@ -20,7 +20,7 @@ jobs:
       tag: ${{ steps.tag.outputs.tag }}
       created: ${{ steps.tag.outputs.created }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: tag
@@ -53,7 +53,7 @@ jobs:
     needs: [auto-tag]
     runs-on: obtrace-runners
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.auto-tag.outputs.tag || github.ref_name }}
 
